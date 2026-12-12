@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from . import (
     arrangement,
+    audio,
     batch,
     browser,
     clip,
@@ -24,6 +25,7 @@ from . import (
 
 __all__ = [
     "arrangement",
+    "audio",
     "batch",
     "browser",
     "clip",
