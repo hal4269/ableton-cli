@@ -104,6 +104,8 @@ COMMAND_DESCRIPTORS: tuple[CommandDescriptor, ...] = (
     _d("arrangement locator list", "locators_list", _READ),
     _d("arrangement record start", "arrangement_record_start", _WRITE),
     _d("arrangement record stop", "arrangement_record_stop", _WRITE),
+    _d("audio analyze", None, _READ),
+    _d("audio capture", None, _WRITE),
     _d("batch run", "execute_batch", _DESTRUCTIVE),
     _d("batch stream", None, _DESTRUCTIVE),
     _d("browser categories", "get_browser_categories", _READ),

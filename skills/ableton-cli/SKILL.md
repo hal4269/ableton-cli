@@ -359,6 +359,22 @@ For composition workflows, do not hard-code Drum Rack or kit targets. First run
 to select exact `uri` or `path` values from the active Live browser catalog before calling
 `browser load-drum-kit` or `browser load`.
 
+### Audio
+
+Needs the `audio` extra (`uv tool install --force --editable '<clone>[audio]'`).
+`audio capture` records the Arrangement in real time through a temporary audio track
+(input Resampling or a track's Post Mixer signal) and writes `<out>.json` with the bar grid;
+`audio analyze` reads it (no Live connection needed). Capture is real time, stops the
+transport and plays the Arrangement only. Readings, capabilities and restrictions:
+`docs/audio.md`.
+
+```bash
+ableton-cli audio capture ./captures/full.wav
+ableton-cli audio capture ./captures/bass.wav --source Bass --start-bar 33 --bars 8
+ableton-cli audio analyze ./captures/full.wav --bars-per-row 4
+ableton-cli audio analyze ./captures/full.wav --compare ./reference.wav
+```
+
 ### Batch
 
 ```bash

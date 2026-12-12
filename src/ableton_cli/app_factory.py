@@ -9,6 +9,7 @@ import typer
 from .bootstrap import build_runtime_context
 from .commands import (
     arrangement,
+    audio,
     batch,
     browser,
     clip,
@@ -37,6 +38,7 @@ _COMMAND_MODULES = (
     batch,
     song,
     arrangement,
+    audio,
     session,
     scenes,
     master,

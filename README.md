@@ -25,6 +25,8 @@ Requirements: Ableton Live 12+, Python 3.10+, [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone <repo-url> ableton-cli
 uv tool install --force --editable ./ableton-cli   # puts `ableton-cli` on PATH
+# with `audio capture` / `audio analyze` (numpy, scipy, soundfile):
+# uv tool install --force --editable './ableton-cli[audio]'
 ableton-cli install-remote-script --yes
 ```
 
@@ -106,10 +108,13 @@ JSON lines on stdin).
 | `track monitoring get\|set`, `track fold set` | Monitoring (in/auto/off) and group folding; `tracks list` and `track info` report group state. |
 | `view show`, `view select track\|scene\|clip` | Show Live's views and select tracks, scenes and clip slots. |
 | `install-remote-script`, `doctor` | Find the User Library from Live's own settings. |
+| `audio capture <out.wav> [--start-bar N] [--bars N] [--source Resampling\|<track>]` | Record the Arrangement (main output or one track) in real time to a WAV via a temporary audio track; writes `<out>.json` with tempo and bar range. Needs the `audio` extra. |
+| `audio analyze <file> [--compare REF] [--bars-per-row N]` | Offline analysis: LUFS, true peak, PLR, band balance, stereo correlation, low-end punch, tempo, key and an energy table per bar range. Needs the `audio` extra; details and limits in [docs/audio.md](docs/audio.md). |
 
 Not possible through the Live API: automation envelopes on Arrangement clips (put them on a
 session clip and copy it), clip follow actions, saving the Set and exporting audio (the
-former `song save` and `song export audio` commands always failed and were removed).
+former `song save` and `song export audio` commands always failed and were removed;
+`audio capture` records in real time instead).
 
 ## Protocol
 
